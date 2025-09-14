@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanCity - Garbage Collection Reporter</title>
+    <link rel="stylesheet" href="/Static/CSS/style.css">
+    <link rel="shortcut icon" href="/Static/Images/CleanCity-logo.png" type="image/x-icon">
+    <script src="/Static/JS/main.js"></script>
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗂️ CleanCity</h1>
+            <p>Report garbage collection issues and help keep your city clean</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('report')">📱 Report Issue</button>
+            <button class="nav-tab" onclick="showTab('track')">📋 Track Complaints</button>
+            <button class="nav-tab" onclick="showTab('dashboard')">📊 Dashboard</button>
+            <button class="nav-tab" onclick="showTab('centers')">♻️ Recycling Centers</button>
+        </div>
+
+        <div id="report" class="tab-content active">
+            <h2>Report a Garbage Collection Issue</h2>
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="issueType">Issue Type</label>
+                    <select id="issueType" required>
+                        <option value="">Select an issue type</option>
+                        <option value="delayed-pickup">Delayed Garbage Pickup</option>
+                        <option value="missed-pickup">Missed Pickup</option>
+                        <option value="overflowing-bins">Overflowing Bins</option>
+                        <option value="illegal-dumping">Illegal Dumping</option>
+                        <option value="damaged-bins">Damaged Bins</option>
+                        <option value="recycling-issue">Recycling Issue</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" rows="4" placeholder="Please describe the issue in detail..."
+                        required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" placeholder="Enter the address" required>
+                    <button type="button" onclick="getLocation()"
+                        style="margin-top: 10px; padding: 10px 15px; background: #4caf50; color: white; border: none; border-radius: 8px; cursor: pointer;">📍
+                        Use My Location</button>
+                    <small style="display: block; color: #666; margin-top: 5px; font-size: 0.9em;">
+                        💡 <strong>Tip:</strong> After using location, please verify the address is correct and edit if needed for better accuracy.
+                    </small>
+                </div>
+
+                <div id="locationInfo" class="location-info" style="display: none;">
+                    <strong>📍 Location Detected:</strong>
+                    <p id="locationText"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="photo">Upload Photo</label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="photo" class="file-input" accept="image/*" onchange="previewImage(this)">
+                        <label for="photo" class="file-input-label">
+                            <div class="icon">📷</div>
+                            <div>Click to upload a photo of the issue</div>
+                            <div style="font-size: 0.9em; color: #666;">Supports JPG, PNG, GIF</div>
+                        </label>
+                    </div>
+                    <div id="imagePreview" style="margin-top: 15px; display: none;">
+                        <img id="previewImg"
+                            style="max-width: 100%; max-height: 200px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority Level</label>
+                    <select id="priority" required>
+                        <option value="low">Low - Minor inconvenience</option>
+                        <option value="medium">Medium - Moderate issue</option>
+                        <option value="high">High - Urgent attention needed</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">🚀 Submit Report</button>
+            </form>
+        </div>
+
+        <div id="track" class="tab-content">
+            <h2>Track Your Complaints</h2>
+            <div id="complaintsContainer">
+                <!-- Complaints will be loaded here -->
+            </div>
+        </div>
+
+        <div id="dashboard" class="tab-content">
+            <h2>Municipal Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3 id="totalComplaints">0</h3>
+                    <p>Total Complaints</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="pendingComplaints">0</h3>
+                    <p>Pending Issues</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="resolvedComplaints">0</h3>
+                    <p>Resolved Issues</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3 id="avgResponseTime">0</h3>
+                    <p>Avg Response Time (days)</p>
+                </div>
+            </div>
+
+            <div class="map-placeholder">
+                <h3>📍 Interactive Map</h3>
+                <p>Heat map showing complaint distribution across the city</p>
+                <p><em>Google Maps integration would display real-time complaint locations</em></p>
+            </div>
+        </div>
+
+        <div id="centers" class="tab-content">
+            <h2>Nearby Recycling Centers</h2>
+            <div class="map-placeholder">
+                <h3>🗺️ Map View</h3>
+                <p>Interactive map showing recycling centers near you</p>
+                <p><em>Google Maps API would show actual locations</em></p>
+            </div>
+
+            <div id="recyclingCenters">
+                <div class="recycling-center">
+                    <h4>♻️ Green Valley Recycling Center</h4>
+                    <p>📍 123 Eco Street, Downtown</p>
+                    <p>🕒 Mon-Sat: 8AM-6PM, Sun: 10AM-4PM</p>
+                    <p>📞 (555) 123-4567</p>
+                    <p>🔄 Accepts: Paper, Plastic, Glass, Electronics</p>
+                </div>
+
+                <div class="recycling-center">
+                    <h4>🌱 EcoFriendly Disposal Hub</h4>
+                    <p>📍 456 Green Avenue, Midtown</p>
+                    <p>🕒 Mon-Fri: 9AM-7PM, Weekends: 9AM-5PM</p>
+                    <p>📞 (555) 987-6543</p>
+                    <p>🔄 Accepts: All Materials, Hazardous Waste</p>
+                </div>
+
+                <div class="recycling-center">
+                    <h4>🏭 Municipal Recycling Facility</h4>
+                    <p>📍 789 Industrial Road, Suburbs</p>
+                    <p>🕒 24/7 Drop-off Available</p>
+                    <p>📞 (555) 246-8135</p>
+                    <p>🔄 Accepts: Large Items, Construction Waste</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--API_KEY_PLACEHOLDER-->
+</body>
+
+</html>
